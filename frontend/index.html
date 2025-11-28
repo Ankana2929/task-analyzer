@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Smart Task Analyzer</h1>
+    <p class="subtitle">Analyze, prioritize, and choose the most important tasks to work on.</p>
+
+    <!-- Sorting Strategy -->
+    <section class="card">
+        <h2>Sorting Strategy</h2>
+        <p>Select how you want to order the results:</p>
+        <select id="strategy">
+            <option value="smart">Smart Balance (API Score)</option>
+            <option value="fastest">Fastest Wins (Low Effort)</option>
+            <option value="impact">High Impact (Importance)</option>
+            <option value="deadline">Deadline Driven (Closest Due Date)</option>
+        </select>
+    </section>
+
+    <!-- Add Task Form -->
+    <section class="card">
+        <h2>Add Individual Task</h2>
+
+        <label>Title</label>
+        <input id="title" placeholder="Fix login bug">
+
+        <label>Due Date</label>
+        <input id="due_date" type="date">
+
+        <label>Estimated Hours</label>
+        <input id="hours" type="number" placeholder="e.g. 3">
+
+        <label>Importance (1-10)</label>
+        <input id="importance" type="number" min="1" max="10" placeholder="e.g. 8">
+
+        <label>Dependencies (comma-separated IDs, optional)</label>
+        <input id="dependencies" placeholder="e.g. 1,2">
+
+        <button id="addTask">Add Task</button>
+        <p class="hint">Added tasks are stored locally and sent to the backend when you click Analyze or Suggest.</p>
+    </section>
+
+    <!-- Bulk JSON Input -->
+    <section class="card">
+        <h2>Bulk JSON Input (Optional)</h2>
+        <p>Paste an array of tasks here to override manual input:</p>
+        <textarea id="jsonInput" rows="7" placeholder='[
+  {
+    "id": "1",
+    "title": "Fix login bug",
+    "due_date": "2025-11-30",
+    "estimated_hours": 3,
+    "importance": 8,
+    "dependencies": []
+  }
+]'></textarea>
+    </section>
+
+    <!-- Actions -->
+    <section class="card">
+    <h2>Actions</h2>
+    <button id="analyze">Analyze Tasks</button>
+    <button id="suggest">Suggest Top Tasks</button>
+    <button id="clearAll" style="background:#dc2626; margin-left:8px;">Clear All</button>
+    <span id="status" class="status"></span>
+</section>
+
+    <!-- Output Section -->
+    <section class="card">
+        <h2>Results</h2>
+        <div id="results" class="results"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
